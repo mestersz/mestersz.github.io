@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official website and creative portfolio of Sajjad Zabihzadeh, known as MesterSZ. Graphic designer, 2D animator, video creator and AI educator.">
+  <meta name="theme-color" content="#0b0b18">
+  <title>MesterSZ | Sajjad Zabihzadeh</title>
+
+  <style>
+    :root {
+      --bg: #0b0b18;
+      --surface: #121326;
+      --surface2: #191a32;
+      --purple: #9b6bff;
+      --blue: #4c8dff;
+      --text: #f5f4ff;
+      --muted: #a3a4bd;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .gradient {
+      background: linear-gradient(120deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,11,24,.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .lang-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 50px;
+      padding-top: 70px;
+      padding-bottom: 80px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid rgba(155,107,255,.3);
+      border-radius: 30px;
+      color: #c5a7ff;
+      background: rgba(155,107,255,.08);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 6vw, 76px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 {
+      color: #cbc8e7;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(120deg, #8054eb, #397ae9);
+      box-shadow: 0 8px 28px rgba(112,82,233,.22);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .profile-card {
+      min-height: 350px;
+      border: 1px solid rgba(155,107,255,.28);
+      background:
+        radial-gradient(circle at 70% 20%, rgba(76,141,255,.22), transparent 35%),
+        radial-gradient(circle at 20% 90%, rgba(155,107,255,.2), transparent 40%),
+        var(--surface);
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(155,107,255,.25);
+      border-radius: 50%;
+    }
+
+    .monogram {
+      width: 155px;
+      height: 155px;
+      border-radius: 42px;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #9164fa, #347de9);
+      box-shadow: 0 15px 50px rgba(91,83,238,.35);
+      transform: rotate(-7deg);
+      z-index: 1;
+    }
+
+    .profile-card strong {
+      margin-top: 30px;
+      font-size: 22px;
+      z-index: 1;
+    }
+
+    .profile-card span {
+      color: var(--muted);
+      font-size: 13px;
+      z-index: 1;
+    }
+
+    .section { padding: 90px 0; }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 38px;
+    }
+
+    .section-label {
+      color: #a98aff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin: 10px 0 14px;
+    }
+
+    .section-description { color: var(--muted); }
+
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+    }
+
+    .about-box p { color: #c0bfd4; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(155,107,255,.45);
+      background: var(--surface2);
+    }
+
+    .card-icon {
+      font-size: 27px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: .25s;
+    }
+
+    .work-card:hover { transform: translateY(-5px); }
+
+    .work-art {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.15), transparent 25%),
+        linear-gradient(135deg, #35205c, #172d61);
+    }
+
+    .work-art.blue {
+      background: linear-gradient(135deg, #173e65, #39235d);
+    }
+
+    .work-art.pink {
+      background: linear-gradient(135deg, #582453, #202c5e);
+    }
+
+    .work-info { padding: 20px; }
+    .work-info h3 { margin-bottom: 5px; }
+    .work-info p { color: var(--muted); font-size: 13px; }
+
+    .channel-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .channel {
+      display: block;
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: .25s;
+    }
+
+    .channel:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+    }
+
+    .channel .channel-icon { font-size: 29px; }
+    .channel h3 { margin: 9px 0 5px; }
+    .channel p { color: var(--muted); font-size: 13px; }
+    .channel-link { display: inline-block; margin-top: 13px; color: #b69bff; font-size: 13px; }
+
+    .contact-box {
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(133,95,255,.2), transparent 50%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 55px 25px;
+    }
+
+    .contact-box p {
+      max-width: 530px;
+      margin: 12px auto 25px;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .rtl { direction: rtl; }
+    .rtl .hero h1 { letter-spacing: 0; }
+    .rtl .eyebrow, .rtl .section-label { letter-spacing: 0; }
+    .rtl .about-box, .rtl .card, .rtl .work-info { text-align: right; }
+
+    @media(max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .profile-card { min-height: 300px; }
+      .grid, .work-grid, .channel-list { grid-template-columns: repeat(2, 1fr); }
+      .nav { padding: 14px 0; flex-wrap: wrap; }
+      .nav-links { gap: 15px; }
+    }
+
+    @media(max-width: 560px) {
+      .grid, .work-grid, .channel-list { grid-template-columns: 1fr; }
+      .hero { padding-top: 50px; }
+      .nav-links { width: 100%; justify-content: center; }
+      .logo { margin: auto; }
+      .section { padding: 65px 0; }
+      .hero h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo gradient" href="#">MesterSZ.</a>
+
+      <nav class="nav-links">
+        <a href="#about" data-en="About" data-fa="درباره من">About</a>
+        <a href="#skills" data-en="Expertise" data-fa="مهارت‌ها">Expertise</a>
+        <a href="#work" data-en="Portfolio" data-fa="نمونه‌کارها">Portfolio</a>
+        <a href="#channels" data-en="Channels" data-fa="کانال‌ها">Channels</a>
+        <a href="#socials" data-en="Socials" data-fa="شبکه‌های اجتماعی">Socials</a>
+        <a href="#contact" data-en="Contact" data-fa="ارتباط">Contact</a>
+      </nav>
+
+      <button class="lang-btn" id="langToggle" type="button">فارسی</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <span class="eyebrow" data-en="PERSONAL PORTFOLIO" data-fa="وب‌سایت و نمونه‌کار شخصی">PERSONAL PORTFOLIO</span>
+
+        <h1>I'm <span class="gradient">Sajjad</span><br>Zabihzadeh.</h1>
+
+        <h2 data-en="Creative Mind. Digital World." data-fa="ذهن خلاق، دنیای دیجیتال.">Creative Mind. Digital World.</h2>
+
+        <p data-en="Graphic designer, 2D animator, video creator, voice actor and AI educator. I explore creative ideas, digital media and technology while learning to build new things."
+           data-fa="طراح گرافیک، انیماتور دوبعدی، تولیدکننده محتوا، صداپیشه و مدرس هوش مصنوعی. به دنیای خلاقیت، رسانه‌های دیجیتال و فناوری علاقه‌مندم و در مسیر یادگیری برنامه‌نویسی و ساخت ایده‌های تازه هستم.">
+          Graphic designer, 2D animator, video creator, voice actor and AI educator. I explore creative ideas, digital media and technology while learning to build new things.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#work" data-en="Explore My Work" data-fa="دیدن فعالیت‌ها">Explore My Work</a>
+          <a class="btn btn-secondary" href="#contact" data-en="Get in Touch" data-fa="ارتباط با من">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="monogram">SZ</div>
+        <strong>MesterSZ</strong>
+        <span>Sajjad Zabihzadeh</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label" data-en="ABOUT ME" data-fa="درباره من">ABOUT ME</span>
+          <h2 class="section-title" data-en="A little about who I am." data-fa="کمی درباره من">A little about who I am.</h2>
+        </div>
+
+        <div class="about-box">
+          <p data-en="I'm Sajjad Zabihzadeh, known online as MesterSZ. My work and interests connect graphic design, visual storytelling, 2D animation, video editing, voice acting and digital content creation. I'm also interested in financial markets, trading, economics and teaching artificial intelligence. Currently, I'm expanding my skills by learning programming and web technologies. This website is my personal space to share my work, projects and creative journey."
+             data-fa="من سجاد ذبیح‌زاده هستم که در فضای آنلاین با نام MesterSZ شناخته می‌شوم. فعالیت‌ها و علاقه‌مندی‌های من حوزه‌هایی مثل طراحی گرافیک، روایت تصویری، انیمیشن دوبعدی، تدوین ویدیو، صداپیشگی و تولید محتوای دیجیتال را در بر می‌گیرد. به بازارهای مالی، ترید، اقتصاد و آموزش هوش مصنوعی هم علاقه و فعالیت دارم. در حال حاضر با یادگیری برنامه‌نویسی و فناوری‌های وب، مهارت‌های جدیدی به مسیرم اضافه می‌کنم. این وب‌سایت فضایی شخصی برای معرفی آثار، پروژه‌ها و مسیر خلاقانه من است.">
+            I'm Sajjad Zabihzadeh, known online as MesterSZ. My work and interests connect graphic design, visual storytelling, 2D animation, video editing, voice acting and digital content creation. I'm also interested in financial markets, trading, economics and teaching artificial intelligence. Currently, I'm expanding my skills by learning programming and web technologies. This website is my personal space to share my work, projects and creative journey.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label" data-en="WHAT I DO" data-fa="حوزه‌های فعالیت">WHAT I DO</span>
+          <h2 class="section-title" data-en="Skills & Interests" data-fa="مهارت‌ها و علاقه‌مندی‌ها">Skills & Interests</h2>
+          <p class="section-description" data-en="A combination of creativity, communication, digital media and technology."
+             data-fa="ترکیبی از خلاقیت، ارتباطات، رسانه‌های دیجیتال و فناوری.">
+            A combination of creativity, communication, digital media and technology.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">🎨</div>
+            <h3 data-en="Graphic Design" data-fa="طراحی گرافیک">Graphic Design</h3>
+            <p data-en="Visual design, digital artwork, image editing, thumbnails and creative compositions."
+               data-fa="طراحی بصری، آثار دیجیتال، ویرایش تصاویر، طراحی تامنیل و ترکیب‌بندی خلاقانه.">
+              Visual design, digital artwork, image editing, thumbnails and creative compositions.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎬</div>
+            <h3 data-en="2D Animation" data-fa="انیمیشن دوبعدی">2D Animation</h3>
+            <p data-en="Character animation, visual storytelling and bringing ideas to life."
+               data-fa="انیمیشن شخصیت، داستان‌گویی تصویری و جان بخشیدن به ایده‌ها.">
+              Character animation, visual storytelling and bringing ideas to life.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎞️</div>
+            <h3 data-en="Video Editing" data-fa="تدوین ویدیو">Video Editing</h3>
+            <p data-en="Video editing, post-production, visual effects and content creation."
+               data-fa="تدوین ویدیو، مراحل پس‌تولید، جلوه‌های بصری و تولید محتوا.">
+              Video editing, post-production, visual effects and content creation.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎙️</div>
+            <h3 data-en="Voice Acting & Dubbing" data-fa="صداپیشگی و دوبله">Voice Acting & Dubbing</h3>
+            <p data-en="Voice performance, dubbing and expressive audio storytelling."
+               data-fa="اجرای صوتی، دوبله و روایت داستان با صدا و احساس.">
+              Voice performance, dubbing and expressive audio storytelling.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🤖</div>
+            <h3 data-en="AI Education" data-fa="آموزش هوش مصنوعی">AI Education</h3>
+            <p data-en="Exploring AI tools and helping others understand and use creative technologies."
+               data-fa="بررسی ابزارهای هوش مصنوعی و آموزش استفاده از فناوری‌های خلاقانه.">
+              Exploring AI tools and helping others understand and use creative technologies.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📈</div>
+            <h3 data-en="Trading & Economics" data-fa="ترید و اقتصاد">Trading & Economics</h3>
+            <p data-en="Following financial markets, trading and economic topics."
+               data-fa="فعالیت در بازارهای مالی، معامله‌گری و دنبال کردن موضوعات اقتصادی.">
+              Following financial markets, trading and economic topics.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💻</div>
+            <h3 data-en="Programming & Web" data-fa="برنامه‌نویسی و وب">Programming & Web</h3>
+            <p data-en="Currently learning programming and exploring web development."
+               data-fa="در حال یادگیری برنامه‌نویسی و آشنایی بیشتر با توسعه وب.">
+              Currently learning programming and exploring web development.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">▶️</div>
+            <h3 data-en="Content Creation" data-fa="تولید محتوا">Content Creation</h3>
+            <p data-en="YouTube, storytelling, educational videos and digital entertainment."
+               data-fa="یوتیوب، داستان‌گویی، ویدیوهای آموزشی و سرگرمی دیجیتال.">
+              YouTube, storytelling, educational videos and digital entertainment.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3 data-en="Creative Exploration" data-fa="تجربه و خلاقیت">Creative Exploration</h3>
+            <p data-en="Always curious about new ideas, tools, creative workflows and possibilities."
+               data-fa="همیشه کنجکاو برای کشف ایده‌ها، ابزارها، روش‌های خلاقانه و فرصت‌های تازه.">
+              Always curious about new ideas, tools, creative workflows and possibilities.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label" data-en="MY CREATIVE WORLD" data-fa="دنیای خلاقانه من">MY CREATIVE WORLD</span>
+          <h2 class="section-title" data-en="Creative Fields" data-fa="زمینه‌های کاری">Creative Fields</h2>
+          <p class="section-description" data-en="Explore the different creative fields I work in. More selected projects and visual samples will be added here."
+             data-fa="با زمینه‌های مختلف فعالیت من آشنا شوید. پروژه‌های منتخب و نمونه‌کارهای تصویری بیشتری به‌مرور در این بخش قرار خواهند گرفت.">
+            Explore the different creative fields I work in. More selected projects and visual samples will be added here.
+          </p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-art">🎨</div>
+            <div class="work-info">
+              <h3 data-en="Graphic Design" data-fa="طراحی گرافیک">Graphic Design</h3>
+              <p data-en="Design, editing and digital visual art."
+                 data-fa="طراحی، ادیت و هنرهای بصری دیجیتال.">Design, editing and digital visual art.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-art blue">🎬</div>
+            <div class="work-info">
+              <h3 data-en="Animation" data-fa="انیمیشن">Animation</h3>
+              <p data-en="2D animation and animated storytelling."
+                 data-fa="انیمیشن دوبعدی و داستان‌گویی متحرک.">2D animation and animated storytelling.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-art pink">🎞️</div>
+            <div class="work-info">
+              <h3 data-en="Video Production" data-fa="تولید ویدیو">Video Production</h3>
+              <p data-en="Editing, content production and visual storytelling."
+                 data-fa="تدوین، تولید محتوا و روایت تصویری.">Editing, content production and visual storytelling.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="channels">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label" data-en="FIND ME ONLINE" data-fa="من در فضای آنلاین">FIND ME ONLINE</span>
+          <h2 class="section-title" data-en="My YouTube Channels" data-fa="کانال‌های یوتیوب من">My YouTube Channels</h2>
+          <p class="section-description" data-en="Follow my content and creative projects on these channels."
+             data-fa="محتوا و پروژه‌های من را در این کانال‌ها دنبال کنید.">
+            Follow my content and creative projects on these channels.
+          </p>
+        </div>
+
+        <div class="channel-list">
+          <a class="channel" href="https://www.youtube.com/@mestersz" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">▶️</div>
+            <h3>MesterSZ</h3>
+            <p data-en="My main YouTube channel and video content."
+               data-fa="کانال اصلی یوتیوب و محتوای ویدیویی من.">My main YouTube channel and video content.</p>
+            <span class="channel-link" data-en="Visit Channel ↗" data-fa="مشاهده کانال ↗">Visit Channel ↗</span>
+          </a>
+
+          <a class="channel" href="https://www.youtube.com/@mesterszgaming" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">🎮</div>
+            <h3>MesterSZ Gaming</h3>
+            <p data-en="Gaming videos and gameplay content."
+               data-fa="ویدیوهای گیمینگ و محتوای بازی.">Gaming videos and gameplay content.</p>
+            <span class="channel-link" data-en="Visit Channel ↗" data-fa="مشاهده کانال ↗">Visit Channel ↗</span>
+          </a>
+
+          <a class="channel" href="https://www.youtube.com/@amoozpedia" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">🤖</div>
+            <h3>AmozPedia</h3>
+            <p data-en="My educational channel about AI, software and digital tools."
+               data-fa="کانال آموزشی من درباره هوش مصنوعی، نرم‌افزارها و ابزارهای دیجیتال.">My educational channel about AI, software and digital tools.</p>
+            <span class="channel-link" data-en="Visit Channel ↗" data-fa="مشاهده کانال ↗">Visit Channel ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="socials">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label" data-en="SOCIAL MEDIA & COMMUNITY" data-fa="شبکه‌های اجتماعی و ارتباط با جامعه">SOCIAL MEDIA & COMMUNITY</span>
+          <h2 class="section-title" data-en="Find me on social media" data-fa="من را در شبکه‌های اجتماعی پیدا کنید">Find me on social media</h2>
+          <p class="section-description" data-en="Connect with me, follow my updates and join my communities."
+             data-fa="با من در ارتباط باشید، تازه‌ترین فعالیت‌هایم را دنبال کنید و به جمع ما بپیوندید.">
+            Connect with me, follow my updates and join my communities.
+          </p>
+        </div>
+
+        <div class="channel-list">
+          <a class="channel" href="https://t.me/mestersz1" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">✈️</div>
+            <h3 data-en="Personal Telegram" data-fa="تلگرام شخصی">Personal Telegram</h3>
+            <p data-en="Message me directly on Telegram."
+               data-fa="برای ارتباط مستقیم با من در تلگرام پیام بدهید.">Message me directly on Telegram.</p>
+            <span class="channel-link" data-en="Open Telegram ↗" data-fa="ورود به تلگرام ↗">Open Telegram ↗</span>
+          </a>
+
+          <a class="channel" href="https://t.me/mestersz3" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">📣</div>
+            <h3 data-en="Telegram Channel" data-fa="کانال تلگرام">Telegram Channel</h3>
+            <p data-en="Follow my news, updates and published content."
+               data-fa="خبرها، اطلاعیه‌ها و محتواهای منتشرشده من را دنبال کنید.">Follow my news, updates and published content.</p>
+            <span class="channel-link" data-en="Join Channel ↗" data-fa="عضویت در کانال ↗">Join Channel ↗</span>
+          </a>
+
+          <a class="channel" href="https://t.me/mestersz_group" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">👥</div>
+            <h3 data-en="Telegram Group" data-fa="گروه تلگرام">Telegram Group</h3>
+            <p data-en="Join the community and chat with other members."
+               data-fa="به جمع دوستان و اعضای گروه بپیوندید و گفتگو کنید.">Join the community and chat with other members.</p>
+            <span class="channel-link" data-en="Join Group ↗" data-fa="ورود به گروه ↗">Join Group ↗</span>
+          </a>
+
+          <a class="channel" href="https://www.instagram.com/sajjadzabi" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">📷</div>
+            <h3 data-en="Sajjad on Instagram" data-fa="اینستاگرام شخصی سجاد">Sajjad on Instagram</h3>
+            <p data-en="My personal Instagram account."
+               data-fa="صفحه شخصی من در اینستاگرام.">My personal Instagram account.</p>
+            <span class="channel-link" data-en="Visit Instagram ↗" data-fa="مشاهده اینستاگرام ↗">Visit Instagram ↗</span>
+          </a>
+
+          <a class="channel" href="https://www.instagram.com/amoozpedia" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">🎓</div>
+            <h3>AmozPedia on Instagram</h3>
+            <p data-en="Educational content and updates from AmozPedia."
+               data-fa="محتواهای آموزشی و تازه‌های AmozPedia.">Educational content and updates from AmozPedia.</p>
+            <span class="channel-link" data-en="Visit Instagram ↗" data-fa="مشاهده اینستاگرام ↗">Visit Instagram ↗</span>
+          </a>
+
+          <a class="channel" href="https://www.instagram.com/mestersz/" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">🎨</div>
+            <h3>MesterSZ on Instagram</h3>
+            <p data-en="Follow my MesterSZ Instagram account."
+               data-fa="صفحه اینستاگرام برند MesterSZ را دنبال کنید.">Follow my MesterSZ Instagram account.</p>
+            <span class="channel-link" data-en="Visit Instagram ↗" data-fa="مشاهده اینستاگرام ↗">Visit Instagram ↗</span>
+          </a>
+
+          <a class="channel" href="https://discord.gg/rEc9qrr7gn" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon">💬</div>
+            <h3>Discord Server</h3>
+            <p data-en="Join my Discord server and be part of the community."
+               data-fa="به سرور دیسکورد من بپیوندید و عضوی از این جامعه باشید.">Join my Discord server and be part of the community.</p>
+            <span class="channel-link" data-en="Join Discord ↗" data-fa="ورود به دیسکورد ↗">Join Discord ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <span class="section-label" data-en="LET'S CONNECT" data-fa="در ارتباط باشیم">LET'S CONNECT</span>
+          <h2 class="section-title" data-en="Have a project in mind?" data-fa="ایده یا پروژه‌ای در ذهن داری؟">Have a project in mind?</h2>
+          <p data-en="For collaborations, creative projects, questions or business inquiries, feel free to contact me."
+             data-fa="برای همکاری، پروژه‌های خلاقانه، پرسش‌ها یا پیشنهادهای کاری، می‌توانید با من در ارتباط باشید.">
+            For collaborations, creative projects, questions or business inquiries, feel free to contact me.
+          </p>
+          <a class="btn btn-primary" href="mailto:mesterszking@gmail.com">Contact Me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> MesterSZ — Sajjad Zabihzadeh.
+      <span data-en="All rights reserved." data-fa="تمام حقوق محفوظ است.">All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const languageButton = document.getElementById("langToggle");
+    let currentLanguage = "en";
+
+    function changeLanguage() {
+      currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("rtl", currentLanguage === "fa");
+
+      document.querySelectorAll("[data-en][data-fa]").forEach(element => {
+        element.textContent = element.dataset[currentLanguage];
+      });
+
+      languageButton.textContent = currentLanguage === "en" ? "فارسی" : "English";
+    }
+
+    languageButton.addEventListener("click", changeLanguage);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
